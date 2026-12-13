@@ -465,9 +465,11 @@ function renderRun(data) {
           ? '<span class="pill running">running</span>'
           : `<span class="pill failed">exit ${rd.exit_code}</span>`);
 
+    const rTitle = String(rd.title || '').trim();
+    const heading = rTitle.toLowerCase().startsWith(`round ${rd.round}`) ? rTitle : `Round ${rd.round} — ${rTitle}`;
     html += `<div class="round-card">
       <div class="round-header">
-        <h3>Round ${rd.round} — ${esc(rd.title || '')}</h3>
+        <h3>${esc(heading)}</h3>
         <div>${exitPill}</div>
       </div>
       <div class="round-body">`;

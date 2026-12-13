@@ -15,6 +15,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/knee521/antigravity-codex-bridge/actions/workflows/ci.yml"><img src="https://github.com/knee521/antigravity-codex-bridge/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <img src="https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white" alt="Python 3.9+" />
   <img src="https://img.shields.io/badge/Dependencies-Zero-34d399" alt="Zero Dependencies" />
   <img src="https://img.shields.io/badge/OS-macOS%20%7C%20Linux%20%7C%20WSL-6366f1" alt="Cross Platform" />
@@ -45,6 +46,29 @@ Running a single coding agent often suffers from **confirmation bias** (the mode
 - **🧑‍✈️ True Human-in-the-Loop (HITL)**: Click **Pause Next Round** or submit an **Inject Correction** right in the browser (or CLI `agy-codex steer`) at any moment. Your steering instruction is atomically persisted to `control.json` and automatically prepended with highest priority before the next round starts.
 - **🔌 Ready-to-Install Antigravity Skill**: Ships with `.agents/skills/codex-bridge/SKILL.md` and a 1-command cross-platform installer (`python3 scripts/install.py`) so Antigravity natively knows how to run `doctor`, start the visualizer, orchestrate Codex rounds, and export transcripts.
 - **🪶 Zero Dependencies, Works Anywhere**: Pure Python 3.9+ standard library. No `pip install` hell, no Node server build step.
+
+---
+
+## 📸 Live Visualizer Preview
+
+> Real screenshots captured from `python3 -m agy_codex ui --demo` (`http://127.0.0.1:8765`).
+
+### 1. Full Collaboration Overview (Stats · Prompts · Codex Thinking · Commands · HITL Bar)
+<p align="center">
+  <img src="assets/dashboard-overview.png" alt="Live Visualizer Overview" width="100%" />
+</p>
+
+### 2. Live Codex Thinking, File Changes & TDD Execution (`EXIT 1` → Fix → `EXIT 0`)
+<p align="center">
+  <img src="assets/dashboard-tdd-trace.png" alt="Live Codex TDD Trace and Expanded Command Output" width="100%" />
+</p>
+
+<details>
+<summary><strong>3. Click to view Round 3 Independent Audit + Human-in-the-Loop Injected Correction Banner</strong></summary>
+<p align="center">
+  <img src="assets/dashboard-hitl-audit.png" alt="HITL Injected Correction and Audit Report" width="100%" />
+</p>
+</details>
 
 ---
 

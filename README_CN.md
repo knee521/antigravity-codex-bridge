@@ -15,6 +15,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/knee521/antigravity-codex-bridge/actions/workflows/ci.yml"><img src="https://github.com/knee521/antigravity-codex-bridge/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <img src="https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white" alt="Python 3.9+" />
   <img src="https://img.shields.io/badge/第三方依赖-零依赖-34d399" alt="零依赖" />
   <img src="https://img.shields.io/badge/支持平台-macOS%20%7C%20Linux%20%7C%20WSL-6366f1" alt="跨平台" />
@@ -45,6 +46,29 @@
 - **🧑‍✈️ 真正的人在环路（Human-in-the-Loop）**：发现方向不对时，随时在 Web 看板点击 **暂停下一轮** 或输入 **人工纠偏指令**（或终端运行 `agy-codex steer`），系统会原子写入 `control.json`，并在下一轮发出前自动把你的人工指令以最高优先级注入交互流程。
 - **🔌 开箱即用的 Antigravity Skill**：内置 `.agents/skills/codex-bridge/SKILL.md` 和一键跨平台安装脚本，装完后直接在 Antigravity 桌面版用自然语言即可驱动整套工作流。
 - **🪶 零第三方依赖、任意设备可跑通**：纯 Python 3.9+ 标准库实现，不依赖 Docker、不依赖 npm 构建前端，Clone 下来 1 分钟跑通。
+
+---
+
+## 📸 实时可视化看板实拍
+
+> 以下为 `python3 -m agy_codex ui --demo`（`http://127.0.0.1:8765`）运行时的真实界面截图：
+
+### 1. 全局协作视图（轮次/命令/文件/Token 统计 · 提示词 · Codex 思考 · 命令与 HITL 纠偏栏）
+<p align="center">
+  <img src="assets/dashboard-overview.png" alt="实时可视化看板总览" width="100%" />
+</p>
+
+### 2. Codex 实时思考、文件变更与 TDD 执行轨迹（`EXIT 1` 复现 → 修复 → `EXIT 0` 展开输出）
+<p align="center">
+  <img src="assets/dashboard-tdd-trace.png" alt="Codex 思考与命令执行轨迹" width="100%" />
+</p>
+
+<details>
+<summary><strong>3. 点击展开：第 3 轮独立审计报告 + 人工实时纠偏指令（HITL 已注入）横幅</strong></summary>
+<p align="center">
+  <img src="assets/dashboard-hitl-audit.png" alt="人工纠偏与独立审计界面" width="100%" />
+</p>
+</details>
 
 ---
 
