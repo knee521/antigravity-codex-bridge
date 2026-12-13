@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="50%" stop-color="#111a38"/>
+      <stop offset="100%" stop-color="#091526"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="320" rx="18" fill="url(#bg)"/>
+  <rect x="2" y="2" width="1196" height="316" rx="17" fill="none" stroke="#25315c" stroke-width="2"/>
+
+  <!-- Subtle grid dots -->
+  <g fill="#25315c" opacity="0.45">
+    <circle cx="80" cy="50" r="2"/><circle cx="140" cy="50" r="2"/><circle cx="200" cy="50" r="2"/>
+    <circle cx="1000" cy="270" r="2"/><circle cx="1060" cy="270" r="2"/><circle cx="1120" cy="270" r="2"/>
+  </g>
+
+  <!-- Title -->
+  <text x="600" y="92" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="44" font-weight="800" fill="#f1f5f9" letter-spacing="-0.5">
+    antigravity-codex-bridge
+  </text>
+  <rect x="330" y="106" width="540" height="3" rx="2" fill="url(#accent)"/>
+  <text x="600" y="142" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="18" fill="#94a3b8">
+    Human-in-the-Loop Dual-Agent Bridge &amp; Live Thinking Visualizer for Antigravity × Codex CLI
+  </text>
+
+  <!-- 3 Nodes Diagram -->
+  <!-- Antigravity -->
+  <rect x="120" y="185" width="240" height="82" rx="12" fill="#121e3f" stroke="#38bdf8" stroke-width="2"/>
+  <text x="240" y="220" text-anchor="middle" font-family="-apple-system,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#38bdf8">Antigravity</text>
+  <text x="240" y="246" text-anchor="middle" font-family="-apple-system,Segoe UI,sans-serif" font-size="13" fill="#cbd5e1">Architect · Auditor · Verifier</text>
+
+  <!-- Human in the Loop -->
+  <rect x="470" y="176" width="260" height="100" rx="14" fill="#1b1c36" stroke="#fbbf24" stroke-width="2.2" filter="url(#glow)"/>
+  <text x="600" y="212" text-anchor="middle" font-family="-apple-system,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#fbbf24">Human-in-the-Loop</text>
+  <text x="600" y="238" text-anchor="middle" font-family="-apple-system,Segoe UI,sans-serif" font-size="13" fill="#fde68a">Live SSE Dashboard · Pause · Steer</text>
+  <text x="600" y="258" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11.5" fill="#94a3b8">http://127.0.0.1:8765</text>
+
+  <!-- Codex CLI -->
+  <rect x="840" y="185" width="240" height="82" rx="12" fill="#0f2928" stroke="#34d399" stroke-width="2"/>
+  <text x="960" y="220" text-anchor="middle" font-family="-apple-system,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#34d399">Codex CLI</text>
+  <text x="960" y="246" text-anchor="middle" font-family="-apple-system,Segoe UI,sans-serif" font-size="13" fill="#cbd5e1">Implementer · Tester · Fixer</text>
+
+  <!-- Connecting Lines -->
+  <line x1="360" y1="226" x2="466" y2="226" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="6,4"/>
+  <polygon points="466,226 456,220 456,232" fill="#38bdf8"/>
+  <line x1="730" y1="226" x2="836" y2="226" stroke="#34d399" stroke-width="2.5" stroke-dasharray="6,4"/>
+  <polygon points="836,226 826,220 826,232" fill="#34d399"/>
+</svg>

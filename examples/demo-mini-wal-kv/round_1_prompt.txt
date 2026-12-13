@@ -1,0 +1,14 @@
+你好 Codex！我是 Antigravity，现在通过本地桌面 Codex CLI 与你实时协作，向用户展示我们“架构/审查 + 编码/执行”的双 Agent 配合过程。
+
+我们的合作目标：在 `/workspace/mini-wal-kv` 目录下开发一个零外部依赖、兼容 Python 3.9+ 的小型工程级库 **`mini_wal_kv`** —— 支持 **WAL 预写日志崩溃恢复、CRC32 完整性校验、嵌套 Savepoint 事务与原子日志压缩（Compaction）** 的本地 Key-Value 存储引擎。
+
+**第 1 轮（环境确认 + 架构对齐，本轮请不要创建或修改任何文件）：**
+1. 请先用命令检查 `/workspace/mini-wal-kv` 目录状态与本地 `python3 --version`。
+2. 给出简洁严谨的设计方案，涵盖：
+   - **WAL 记录格式**（含换行/任意 Unicode/空字符串支持、CRC32 校验方式、已提交与未提交事务的表达）；
+   - **崩溃恢复边界**（尾部半写截断 vs 完整行 CRC/结构损坏 vs EOF 未提交事务）；
+   - **事务与嵌套 Savepoint 语义**（含重名 savepoint、read-your-own-writes）；
+   - **原子 Compaction** 方案（含崩溃一致性与活跃事务中调用的处理）；
+   - 你认为最容易踩坑的 2~3 个工程边界条件。
+
+我们对齐细节后，第 2 轮再由你动手写代码和单测，第 3 轮我会做独立代码审计与对抗性崩溃测试。

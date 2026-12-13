@@ -1,0 +1,15 @@
+{
+  "paused": false,
+  "abort": false,
+  "corrections": [
+    {
+      "id": "demo0001",
+      "author": "human-ui",
+      "text": "Keep Python 3.9+ zero-dependency compatibility and follow Python Mapping protocol for `__contains__`.",
+      "created_at": "2026-12-13T06:22:00Z",
+      "consumed": true,
+      "consumed_at": "2026-12-13T06:24:00Z"
+    }
+  ],
+  "updated_at": "2026-12-13T06:25:00Z"
+}

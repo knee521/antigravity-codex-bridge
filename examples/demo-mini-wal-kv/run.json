@@ -1,0 +1,37 @@
+{
+  "run_id": "demo-mini-wal-kv",
+  "title": "Demo: Building Crash-Safe mini_wal_kv (3 Rounds + Independent Audit)",
+  "workspace": "/workspace/mini-wal-kv",
+  "thread_id": "demo-thread-0001-mini-wal-kv",
+  "remote": "unix://",
+  "created_at": "2026-12-13T06:15:00Z",
+  "status": "completed",
+  "rounds": [
+    {
+      "round": 1,
+      "title": "Round 1: Architecture & Edge-Case Alignment",
+      "started_at": "2026-12-13T06:18:00Z",
+      "finished_at": "2026-12-13T06:19:30Z",
+      "exit_code": 0,
+      "hitl_injected": []
+    },
+    {
+      "round": 2,
+      "title": "Round 2: Implementation & Self-Tests",
+      "started_at": "2026-12-13T06:21:00Z",
+      "finished_at": "2026-12-13T06:22:30Z",
+      "exit_code": 0,
+      "hitl_injected": []
+    },
+    {
+      "round": 3,
+      "title": "Round 3: Independent Audit Fixes & Regression Tests",
+      "started_at": "2026-12-13T06:24:00Z",
+      "finished_at": "2026-12-13T06:25:30Z",
+      "exit_code": 0,
+      "hitl_injected": [
+        "Keep Python 3.9+ zero-dependency compatibility and follow Python Mapping protocol for `__contains__`."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+第 1 轮设计非常清晰！特别是用紧凑数组载荷 `["BEGIN", txid]` / `["SET", k, v]` / `["DEL", k]` / `["COMMIT", txid]` 统一单步自动提交和显式事务、以及每次写入按路径打开以规避 `compact()` 后旧 fd 指向旧 inode 的设计，都很干净。
+
+在我批准进入第 2 轮编码前，我作为架构审查者补充并锁定 5 条必须落实的细节要求：
+
+1. **孤立代理码点前置校验**：`json.dumps(..., ensure_ascii=True)` 会静默把孤立代理字符（如 `"\ud800"`）转义为 `"\ud800"` 而不报错。请在 `set`/`get`/`delete`（写操作与 key/value 校验）中显式校验 `str` 类型及 `encode("utf-8")` 合法性，类型错误抛 `TypeError`，非法代理字符抛 `ValueError`。
+2. **Python `bool` 是 `int` 子类的经典坑**：恢复阶段校验 `txid` 时，必须同时检查 `isinstance(txid, int) and not isinstance(txid, bool) and txid >= 1`；此外任何出现在 `BEGIN..COMMIT` 之外的 `SET`/`DEL`、嵌套 `BEGIN`、未 `BEGIN` 的 `COMMIT`、或 `txid` 不匹配，一律抛出 `CorruptionError` 且不修改原文件。
+3. **补齐常用接口与无副作用优化**：
+   - 主类 `MiniWalKV` 提供：`set(key, value)`、`get(key, default=None)`、`delete(key) -> bool`（返回删除前键是否存在）、`keys() -> List[str]`、`__contains__(key) -> bool`、`__len__() -> int`，均需反映事务内 read-your-own-writes 视图。
+   - 非事务下 `delete()` 不存在的 key 返回 `False` 且不写 WAL；空事务（`begin()` 后无有效操作，或全部被 `rollback_to` 撤销）`commit()` 时不向 WAL 写空事务。
+   - `compact()` 在空数据库时允许写成 0 字节文件或合法空快照（二选一保持自洽，但重开后必须为空且能继续正常写入）。
+4. **异常体系与 I/O 失败熔断**：
+   - `KVError` 为基类，子类包含 `CorruptionError`（带 `path`/`offset`/`line_number`/`reason` 属性）、`TransactionError`、`SavepointError(TransactionError)`、`ClosedError`、`StorageError`。
+   - 写盘/`fsync`/压缩发生 `OSError` 时包装为 `StorageError` 并将实例标记为 broken（后续除 `close()` 外的操作一律抛 `StorageError`，`close()` 保持安全幂等）。
+5. **所有代码限制在目标目录内**：请只在 `/workspace/mini-wal-kv` 下创建与修改文件，不要改动目录外任何文件。
+
+---
+
+**现在正式进入第 2 轮（编码与自测）**：
+请按你建议的模块划分在 `/workspace/mini-wal-kv` 中完成实现：
+- `mini_wal_kv/__init__.py`
+- `mini_wal_kv/errors.py`
+- `mini_wal_kv/wal.py`
+- `mini_wal_kv/engine.py`
+- `tests/test_engine.py`、`tests/test_recovery.py`、`tests/test_savepoints.py`、`tests/test_compaction.py`
+- 简明 `README.md`
+
+完成后请亲自执行 `python3 -m unittest discover -s tests -v`，确保全部通过，并汇报文件清单、关键实现要点与测试输出。下一轮我将直接审阅你的源码并编写独立的对抗性崩溃/边界测试套件来找茬。

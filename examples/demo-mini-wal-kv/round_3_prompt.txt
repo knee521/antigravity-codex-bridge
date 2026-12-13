@@ -1,0 +1,32 @@
+第 2 轮交付质量很高！我刚独立通读了你的全部源码，并跑了一个 500 步随机差分模糊测试（对比内存参考模型 + 随机崩溃半写 + Compaction + 嵌套 Savepoint），核心状态机和崩溃恢复逻辑在 500 步随机压力下一次通过。
+
+不过，我的独立代码审计与对抗测试也抓出了 **5 个真实存在的边界缺陷 / 协议不一致问题**，下面逐条列出精确位置和复现结论：
+
+1. **`mini_wal_kv/wal.py:110` — `next_id` 在非单调历史 `txid` 下会倒退**
+   - 现状：`next_id = active + 1`。
+   - 复现：如果 WAL 中已提交 `txid=10`，随后存在已提交 `txid=2`，恢复后下一次写入分配的 `txid` 会倒退为 `3`（而不是 `>= 11`），违反了“恢复后初始化为已见最大 `txid + 1`”的约定。
+   - 修复要求：改为 `next_id = max(next_id, active + 1)`（若存在未提交但校验通过的 `BEGIN`，也可以保持基于已提交或已见最大 `txid`，至少保证 `next_id` 严格大于所有已提交 `txid`）。
+
+2. **`mini_wal_kv/engine.py:32-36` — 熔断后再 `close()` 的异常优先级颠倒**
+   - 现状：`_check_open()` 先判断 `if self._broken:` 再判断 `if self._closed:`。
+   - 复现：发生 `fsync` 失败后用户按错误提示调用 `db.close()`，随后若误调 `db.get("k")`，此时实例已经明确关闭，却抛出 `StorageError` 而非 `ClosedError`。
+   - 修复要求：`_check_open()` 中先检查 `if self._closed: raise ClosedError(...)`，再检查 `if self._broken: raise StorageError(...)`。
+
+3. **`mini_wal_kv/engine.py:129-140` — `savepoint("")` 接受了空字符串名称**
+   - 现状：`savepoint` / `rollback_to` / `release` 只调用了 `validate_text(name)`，未拒绝空字符串 `""`。
+   - 修复要求：Savepoint 名称必须为非空字符串；空字符串 `""` 抛出 `ValueError`（类型非 `str` 仍抛 `TypeError`，含孤立代理码点仍抛 `ValueError`）。
+
+4. **`mini_wal_kv/engine.py` — 缺少公开只读属性 `in_transaction`**
+   - 修复要求：补充 `@property def in_transaction(self) -> bool`，在未开启事务、已提交/回滚或已关闭时返回 `False`，事务活跃时返回 `True`（不要在已关闭时抛错，类似 Python 文件对象的 `.closed`）。
+
+5. **`mini_wal_kv/engine.py:57-58, 83-87` — `__contains__` 违背 Python 容器协议**
+   - 现状：`__contains__` 直接调 `self.get(key)`，导致 `123 in db`、`None in db`、`b"a" in db` 抛 `TypeError`，`"\ud800" in db` 抛 `ValueError`；同时 `delete()` 隐式依赖了 `key not in self` 来触发类型校验。
+   - 修复要求：
+     - `__contains__(self, key: object) -> bool` 先执行 `self._check_open()`，然后若 `key` 不是合法 UTF-8 `str`（非 `str` 或含孤立代理码点），直接返回 `False`（遵循 Python `Mapping`/`Container` 协议）。
+     - `delete(self, key: str) -> bool` 必须显式调用 `self._check_open()` 和 `wal.validate_text(key)`，保持对非法 key 抛出 `TypeError` / `ValueError`。
+     - 同步更新 `tests/test_engine.py` 中旧的 `__contains__` 断言。
+
+---
+
+**现在进入第 3 轮（根据审计报告修复 + 回归测试加固）**：
+请你逐一修复以上 5 项问题，在 `tests/` 中为这 5 个审计缺陷补齐对应的回归单元测试，并重新运行 `python3 -m unittest discover -s tests -v` 确认全部通过。完成后我将再次运行我的独立对抗测试套件做最终验收！
