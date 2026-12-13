@@ -20,7 +20,8 @@
   <img src="https://img.shields.io/badge/第三方依赖-零依赖-34d399" alt="零依赖" />
   <img src="https://img.shields.io/badge/支持平台-macOS%20%7C%20Linux%20%7C%20WSL-6366f1" alt="跨平台" />
   <img src="https://img.shields.io/badge/HITL-实时暂停与人工纠偏-fbbf24" alt="HITL" />
-  <img src="https://img.shields.io/badge/License-MIT-blue" alt="MIT License" />
+  <img src="https://img.shields.io/badge/兼容平台-Antigravity%20%7C%20Claude%20Code%20%7C%20Cursor-a78bfa" alt="多平台兼容" />
+  <img src="https://img.shields.io/badge/License-Proprietary-red" alt="Commercial Proprietary License" />
 </p>
 
 ---
@@ -44,7 +45,7 @@
   - **内置 Web 实时看板（`http://127.0.0.1:8765`）**：通过 Server-Sent Events（SSE）实时流式展示每一轮 Antigravity 发出的提示词、Codex 的思考说明（`commentary` / `reasoning`）、执行的每一条 Shell 命令（含退出码和可折叠输出）、文件变更清单、最终回复与 Token 消耗。
   - **直连桌面 Codex CLI（`--remote unix://`）**：支持直接挂载到你桌面上已经打开的 Codex CLI 会话，让你在桌面终端里也能同步围观实时输出。
 - **🧑‍✈️ 真正的人在环路（Human-in-the-Loop）**：发现方向不对时，随时在 Web 看板点击 **暂停下一轮** 或输入 **人工纠偏指令**（或终端运行 `agy-codex steer`），系统会原子写入 `control.json`，并在下一轮发出前自动把你的人工指令以最高优先级注入交互流程。
-- **🔌 开箱即用的 Antigravity Skill**：内置 `.agents/skills/codex-bridge/SKILL.md` 和一键跨平台安装脚本，装完后直接在 Antigravity 桌面版用自然语言即可驱动整套工作流。
+- **🔌 通用多端 Skill 支持**：内置标准 `SKILL.md` 与一键安装脚本（`python3 scripts/install.py`），自动适配 **Google Antigravity**、**Claude Code**、**Cursor**、**GitHub Copilot** 等主流 Agent，并附带 `python3 scripts/start_ui.py` 一键启动实时看板。
 - **🪶 零第三方依赖、任意设备可跑通**：纯 Python 3.9+ 标准库实现，不依赖 Docker、不依赖 npm 构建前端，Clone 下来 1 分钟跑通。
 
 ---
@@ -237,7 +238,6 @@ agy-codex run \
 
 ---
 
-## 🤝 参与贡献与开源协议
+## 📜 授权协议
 
-欢迎提交 Issue 与 Pull Request！详见 [CONTRIBUTING.md](CONTRIBUTING.md)。  
-本项目采用 [MIT License](LICENSE) 开源。如果这个工作流帮到了你，欢迎点个 ⭐ Star 支持！
+本项目采用 [商业闭源授权协议（Commercial Proprietary License）](LICENSE)。Copyright (c) 2026 knee521. All rights reserved.

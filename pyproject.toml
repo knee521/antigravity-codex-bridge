@@ -7,7 +7,7 @@ name = "antigravity-codex-bridge"
 version = "0.1.0"
 description = "Human-in-the-Loop dual-agent bridge, live thinking/execution visualizer, and Antigravity Skill for Google Antigravity + OpenAI Codex CLI."
 readme = "README.md"
-license = { text = "MIT" }
+license = { text = "Proprietary" }
 requires-python = ">=3.9"
 authors = [
   { name = "knee521" }
@@ -18,7 +18,6 @@ classifiers = [
   "Environment :: Console",
   "Environment :: Web Environment",
   "Intended Audience :: Developers",
-  "License :: OSI Approved :: MIT License",
   "Operating System :: OS Independent",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.9",

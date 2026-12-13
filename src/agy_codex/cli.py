@@ -82,7 +82,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
         approval_policy=args.approval_policy,
         model=args.model,
         codex_bin=args.codex_bin,
-        skip_git_check=args.skip_git_check,
+        skip_git_check=args.skip_git_repo_check,
         stream_output=not args.quiet,
     )
     if args.json:

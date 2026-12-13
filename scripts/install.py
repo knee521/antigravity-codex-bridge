@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Cross-platform installer for Antigravity × Codex CLI Bridge.
+"""Cross-platform multi-agent installer for `codex-bridge`.
 
 Installs:
-1. The `codex-bridge` Antigravity Skill into `~/.gemini/config/skills/codex-bridge/`
-   (or `--workspace <dir>` -> `<dir>/.agents/skills/codex-bridge/`).
-2. A lightweight executable launcher `agy-codex` into `~/.local/bin/agy-codex` (POSIX)
-   unless `--no-bin` is specified.
-3. Runs `agy_codex doctor` to verify Codex CLI, login status, and Antigravity setup.
+1. The universal `codex-bridge` Skill into Antigravity, Claude Code, and Cursor
+   skill directories (configurable via `--agent` and `--workspace`).
+2. A lightweight `agy-codex` CLI launcher into `~/.local/bin/agy-codex`.
+3. Runs `agy_codex doctor` to verify Codex CLI, login status, and setup.
 """
 
 from __future__ import annotations
@@ -26,13 +25,12 @@ SKILL_SOURCE = REPO_ROOT / ".agents" / "skills" / "codex-bridge" / "SKILL.md"
 def install_skill(target_dir: Path, repo_root: Path) -> Path:
     target_dir.mkdir(parents=True, exist_ok=True)
     content = SKILL_SOURCE.read_text(encoding="utf-8")
-    # Inject resolved repo root fallback so Antigravity can invoke the bridge even if not pip-installed
     header_note = (
         f"\n> Installed from `{repo_root}`. If `agy-codex` is not on `PATH`, run:\n"
         f"> `PYTHONPATH=\"{repo_root / 'src'}\" python3 -m agy_codex <command>`\n"
     )
     rendered = content.replace("$AGY_CODEX_BRIDGE_HOME", str(repo_root))
-    rendered = rendered.replace("## Roles", header_note + "\n## Roles", 1)
+    rendered = rendered.replace("## Core Architecture & Roles", header_note + "\n## Core Architecture & Roles", 1)
     dest = target_dir / "SKILL.md"
     dest.write_text(rendered, encoding="utf-8")
     return dest
@@ -61,25 +59,56 @@ def install_launcher(bin_dir: Path, repo_root: Path) -> Path:
     return launcher
 
 
+def resolve_skill_targets(agent: str, workspace: str | None) -> list[Path]:
+    home = Path.home()
+    if workspace:
+        ws = Path(workspace).expanduser().resolve()
+        mapping = {
+            "antigravity": [ws / ".agents" / "skills" / "codex-bridge"],
+            "claude": [ws / ".claude" / "skills" / "codex-bridge"],
+            "cursor": [ws / ".cursor" / "skills" / "codex-bridge"],
+            "all": [
+                ws / ".agents" / "skills" / "codex-bridge",
+                ws / ".claude" / "skills" / "codex-bridge",
+                ws / ".cursor" / "skills" / "codex-bridge",
+            ],
+        }
+        return mapping[agent]
+
+    mapping = {
+        "antigravity": [home / ".gemini" / "config" / "skills" / "codex-bridge"],
+        "claude": [home / ".claude" / "skills" / "codex-bridge"],
+        "cursor": [home / ".cursor" / "skills" / "codex-bridge"],
+        "all": [
+            home / ".gemini" / "config" / "skills" / "codex-bridge",
+            home / ".claude" / "skills" / "codex-bridge",
+            home / ".cursor" / "skills" / "codex-bridge",
+        ],
+    }
+    return mapping[agent]
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Install Antigravity × Codex CLI Bridge")
-    parser.add_argument("--workspace", help="Install skill into a specific workspace (.agents/skills/) instead of global ~/.gemini/config/skills/")
+    parser.add_argument(
+        "--agent",
+        choices=["all", "antigravity", "claude", "cursor"],
+        default="all",
+        help="Target agent skill directory (default: all)",
+    )
+    parser.add_argument("--workspace", help="Install skill into a specific workspace instead of user home")
     parser.add_argument("--bin-dir", default=str(Path.home() / ".local" / "bin"), help="Directory for agy-codex launcher")
     parser.add_argument("--no-bin", action="store_true", help="Skip installing agy-codex launcher")
     parser.add_argument("--skip-doctor", action="store_true", help="Skip running doctor after install")
     args = parser.parse_args(argv)
 
-    if args.workspace:
-        skill_dir = Path(args.workspace).expanduser().resolve() / ".agents" / "skills" / "codex-bridge"
-    else:
-        skill_dir = Path.home() / ".gemini" / "config" / "skills" / "codex-bridge"
-
-    skill_path = install_skill(skill_dir, REPO_ROOT)
-    print(f"[OK] Installed Antigravity skill -> {skill_path}")
+    for skill_dir in resolve_skill_targets(args.agent, args.workspace):
+        skill_path = install_skill(skill_dir, REPO_ROOT)
+        print(f"[OK] Installed skill -> {skill_path}")
 
     if not args.no_bin:
         launcher = install_launcher(Path(args.bin_dir).expanduser().resolve(), REPO_ROOT)
-        print(f"[OK] Installed CLI launcher     -> {launcher}")
+        print(f"[OK] Installed CLI launcher -> {launcher}")
         if shutil.which("agy-codex") is None:
             print(f"[TIP] Add {launcher.parent} to your PATH to run `agy-codex` directly.")
 

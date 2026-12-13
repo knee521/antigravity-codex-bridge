@@ -20,7 +20,8 @@
   <img src="https://img.shields.io/badge/Dependencies-Zero-34d399" alt="Zero Dependencies" />
   <img src="https://img.shields.io/badge/OS-macOS%20%7C%20Linux%20%7C%20WSL-6366f1" alt="Cross Platform" />
   <img src="https://img.shields.io/badge/HITL-Live%20Pause%20%26%20Steer-fbbf24" alt="HITL" />
-  <img src="https://img.shields.io/badge/License-MIT-blue" alt="MIT License" />
+  <img src="https://img.shields.io/badge/Agents-Antigravity%20%7C%20Claude%20Code%20%7C%20Cursor-a78bfa" alt="Multi-Agent" />
+  <img src="https://img.shields.io/badge/License-Proprietary-red" alt="Commercial Proprietary License" />
 </p>
 
 ---
@@ -44,7 +45,7 @@ Running a single coding agent often suffers from **confirmation bias** (the mode
   - **Built-in Web Dashboard (`http://127.0.0.1:8765`)**: Streams Antigravity prompts, Codex thinking/commentary, every shell command (`exit_code` + collapsible stdout), file changes, replies, and token stats live via Server-Sent Events (SSE).
   - **Live Desktop Codex CLI Sync (`--remote unix://`)**: Optionally attaches straight onto your open desktop Codex CLI session so you watch Codex stream natively in your terminal too.
 - **🧑‍✈️ True Human-in-the-Loop (HITL)**: Click **Pause Next Round** or submit an **Inject Correction** right in the browser (or CLI `agy-codex steer`) at any moment. Your steering instruction is atomically persisted to `control.json` and automatically prepended with highest priority before the next round starts.
-- **🔌 Ready-to-Install Antigravity Skill**: Ships with `.agents/skills/codex-bridge/SKILL.md` and a 1-command cross-platform installer (`python3 scripts/install.py`) so Antigravity natively knows how to run `doctor`, start the visualizer, orchestrate Codex rounds, and export transcripts.
+- **🔌 Universal Multi-Agent Skill**: Ships with a standard `SKILL.md` and 1-command installer (`python3 scripts/install.py`) compatible with **Google Antigravity**, **Claude Code**, **Cursor**, **GitHub Copilot**, and **Windsurf**, plus `python3 scripts/start_ui.py` for 1-click live dashboard launch.
 - **🪶 Zero Dependencies, Works Anywhere**: Pure Python 3.9+ standard library. No `pip install` hell, no Node server build step.
 
 ---
@@ -271,7 +272,6 @@ antigravity-codex-bridge/
 
 ---
 
-## 🤝 Contributing & License
+## 📜 License
 
-Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md).  
-Released under the [MIT License](LICENSE). If this project helped you build safer AI workflows, consider giving it a ⭐!
+Licensed under the [Commercial Proprietary License](LICENSE). Copyright (c) 2026 knee521. All rights reserved.

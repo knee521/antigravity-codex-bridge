@@ -118,14 +118,22 @@ class UiServerAndInstallTests(unittest.TestCase):
         target_ws.mkdir()
         bin_dir = self.root / "bin"
         rc = installer.main([
+            "--agent", "all",
             "--workspace", str(target_ws),
             "--bin-dir", str(bin_dir),
             "--skip-doctor",
         ])
         self.assertEqual(rc, 0)
-        skill = target_ws / ".agents" / "skills" / "codex-bridge" / "SKILL.md"
-        self.assertTrue(skill.is_file())
-        self.assertIn("name: codex-bridge", skill.read_text(encoding="utf-8"))
+        for rel in (
+            ".agents/skills/codex-bridge/SKILL.md",
+            ".claude/skills/codex-bridge/SKILL.md",
+            ".cursor/skills/codex-bridge/SKILL.md",
+        ):
+            skill = target_ws / rel
+            self.assertTrue(skill.is_file(), f"missing {skill}")
+            text = skill.read_text(encoding="utf-8")
+            self.assertIn("name: codex-bridge", text)
+            self.assertNotIn("$AGY_CODEX_BRIDGE_HOME", text)
         self.assertTrue((bin_dir / "agy-codex").is_file() or (bin_dir / "agy-codex.cmd").is_file())
 
 

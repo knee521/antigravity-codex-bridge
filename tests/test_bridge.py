@@ -152,6 +152,25 @@ class BridgeAndHitlTests(unittest.TestCase):
         ev = parse_jsonl_line("not-json-at-all")
         self.assertEqual(ev, {"kind": "raw_line", "text": "not-json-at-all"})
 
+    def test_cli_run_command_end_to_end_with_skip_git_flag(self) -> None:
+        from agy_codex.cli import main as cli_main
+
+        rc = cli_main([
+            "run",
+            "--run-id", "cli-smoke",
+            "--workspace", str(self.workspace),
+            "--runs-dir", str(self.runs_dir),
+            "--remote", "none",
+            "--codex-bin", str(self.mock_codex),
+            "--skip-git-repo-check",
+            "--quiet",
+            "CLI smoke prompt",
+        ])
+        self.assertEqual(rc, 0)
+        loaded = load_run(self.runs_dir / "cli-smoke")
+        self.assertEqual(len(loaded["rounds"]), 1)
+        self.assertIn("CLI smoke prompt", loaded["rounds"][0]["final_answer"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
