@@ -21,7 +21,7 @@
   <img src="https://img.shields.io/badge/支持平台-macOS%20%7C%20Linux%20%7C%20WSL-6366f1" alt="跨平台" />
   <img src="https://img.shields.io/badge/HITL-实时暂停与人工纠偏-fbbf24" alt="HITL" />
   <img src="https://img.shields.io/badge/兼容平台-Antigravity%20%7C%20Claude%20Code%20%7C%20Cursor-a78bfa" alt="多平台兼容" />
-  <img src="https://img.shields.io/badge/License-Proprietary-red" alt="Commercial Proprietary License" />
+  <img src="https://img.shields.io/badge/License-MIT-blue" alt="MIT License" />
 </p>
 
 ---
@@ -238,6 +238,7 @@ agy-codex run \
 
 ---
 
-## 📜 授权协议
+## 🤝 参与贡献与开源协议
 
-本项目采用 [商业闭源授权协议（Commercial Proprietary License）](LICENSE)。Copyright (c) 2026 knee521. All rights reserved.
+欢迎提交 Issue 与 Pull Request！详见 [CONTRIBUTING.md](CONTRIBUTING.md)。  
+本项目采用 [MIT License](LICENSE) 开源。如果这个工作流帮到了你，欢迎点个 ⭐ Star 支持！

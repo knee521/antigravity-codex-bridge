@@ -21,7 +21,7 @@
   <img src="https://img.shields.io/badge/OS-macOS%20%7C%20Linux%20%7C%20WSL-6366f1" alt="Cross Platform" />
   <img src="https://img.shields.io/badge/HITL-Live%20Pause%20%26%20Steer-fbbf24" alt="HITL" />
   <img src="https://img.shields.io/badge/Agents-Antigravity%20%7C%20Claude%20Code%20%7C%20Cursor-a78bfa" alt="Multi-Agent" />
-  <img src="https://img.shields.io/badge/License-Proprietary-red" alt="Commercial Proprietary License" />
+  <img src="https://img.shields.io/badge/License-MIT-blue" alt="MIT License" />
 </p>
 
 ---
@@ -272,6 +272,7 @@ antigravity-codex-bridge/
 
 ---
 
-## 📜 License
+## 🤝 Contributing & License
 
-Licensed under the [Commercial Proprietary License](LICENSE). Copyright (c) 2026 knee521. All rights reserved.
+Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md).  
+Released under the [MIT License](LICENSE). If this project helped you build safer AI workflows, consider giving it a ⭐!
